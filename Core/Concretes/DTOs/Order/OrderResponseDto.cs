@@ -5,6 +5,7 @@ namespace Core.Concretes.DTOs.Order;
 public record OrderResponseDto(
     Guid Id,
     string OrderNumber,
+    Guid UserId,
     decimal SubTotal,
     decimal TotalTax,
     decimal TotalAmount,

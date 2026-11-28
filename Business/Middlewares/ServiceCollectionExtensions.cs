@@ -14,6 +14,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<AppDbContext>(opt => opt.UseSqlite(configuration.GetConnectionString("data")));
+
         services.AddUnitOfWork<AppDbContext>();
 
         services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
