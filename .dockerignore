@@ -1,0 +1,12 @@
+**/.git
+**/.gitignore
+**/.vs
+**/.vscode
+**/bin
+**/obj
+**/db-data/*.db
+**/db-data/*.db-shm
+**/db-data/*.db-wal
+Dockerfile
+docker-compose.yml
+.dockerignore

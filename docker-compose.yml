@@ -1,0 +1,21 @@
+services:
+  webapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: store-webapi
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=data source=/app/data/store.db
+      - JwtSettings__SecretKey=SuperSecretKey_AtLeast32Character!
+      - JwtSettings__Issuer=StoreAPI
+      - JwtSettings__Audience=StoreClient
+      - JwtSettings__ExpirationInMinutes=60
+    volumes:
+      - ./db-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  db-data:
